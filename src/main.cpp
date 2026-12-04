@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include "graf.h"
 using namespace std;
 
 struct Paket {
@@ -167,11 +168,15 @@ int main() {
             case 1:
                 menuUrut(data, JUMLAH_PAKET);
                 break;
+            case 5:
+                menuTraversal();
+                break;
+            case 6:
+                menuRuteTerpendek();
+                break;
             case 2:
             case 3:
             case 4:
-            case 5:
-            case 6:
             case 7:
                 // fitur ini dikerjakan anggota lain, nanti diganti dengan fungsinya
                 cout << "\nFitur ini belum tersedia." << endl;
