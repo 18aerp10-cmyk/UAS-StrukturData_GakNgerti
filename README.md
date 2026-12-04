@@ -25,8 +25,8 @@ dan graf 10 titik cabang (Titik 0 sampai 9) dengan jarak dalam kilometer.
 
 ## Fitur dan Pembagian Tugas
 
-| No | Fitur | Materi | Penanggung jawab | Status |
-|----|-------|--------|------------------|--------|
+| No | Fitur | Materi | Penanggung jawab | 
+|----|-------|--------|------------------|
 | 1 | Urutkan paket berdasarkan kategori dan biaya | Sorting | Adinda |
 | 2 | Cari paket berdasarkan ID / nomor resi | Hash Table | Hafifuddin |
 | 3 | Cari paket berdasarkan nama barang / rentang biaya | Searching | Hafifuddin |
