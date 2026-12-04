@@ -1,17 +1,11 @@
 #include <iostream>
 #include <string>
+#include "paket.h"
+#include "graf.h"
+#include "manifest.h"
 using namespace std;
 
-struct Paket {
-    int id;
-    string nama;
-    string kategori;
-    int biaya;
-};
 
-const int JUMLAH_PAKET = 20;
-
-#include "manifest.h"
 // tampilkan seluruh data paket
 void tampilData(Paket data[], int n) {
     cout << "ID | Nama Barang | Kategori | Biaya Dasar" << endl;
@@ -167,17 +161,19 @@ int main() {
         switch (pilihan) {
             case 1:
                 menuUrut(data, JUMLAH_PAKET);
+                break; 
+            case 4:
+                menuManifest(data, JUMLAH_PAKET);
+                break;
+            case 5: menuTraversal();
+                break;
+            case 6: menuRuteTerpendek();
                 break;
             case 2:
             case 3:
-            case 5:
-            case 6:
             case 7:
                 // fitur ini dikerjakan anggota lain, nanti diganti dengan fungsinya
                 cout << "\nFitur ini belum tersedia." << endl;
-                break;
-            case 4:
-                menuManifest(data, JUMLAH_PAKET);
                 break;
             case 0:
                 cout << "\nTerima kasih, program selesai." << endl;
