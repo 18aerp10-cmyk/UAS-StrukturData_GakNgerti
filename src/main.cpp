@@ -1,16 +1,11 @@
 #include <iostream>
 #include <string>
+#include "paket.h"
+#include "graf.h"
+#include "manifest.h"
 #include "graf.h"
 using namespace std;
 
-struct Paket {
-    int id;
-    string nama;
-    string kategori;
-    int biaya;
-};
-
-const int JUMLAH_PAKET = 20;
 
 // tampilkan seluruh data paket
 void tampilData(Paket data[], int n) {
@@ -167,6 +162,13 @@ int main() {
         switch (pilihan) {
             case 1:
                 menuUrut(data, JUMLAH_PAKET);
+                break; 
+            case 4:
+                menuManifest(data, JUMLAH_PAKET);
+                break;
+            case 5: menuTraversal();
+                break;
+            case 6: menuRuteTerpendek();
                 break;
             case 5:
                 menuTraversal();
