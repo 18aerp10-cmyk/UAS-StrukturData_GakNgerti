@@ -3,6 +3,7 @@
 #include "paket.h"
 #include "graf.h"
 #include "manifest.h"
+#include "graf.h"
 using namespace std;
 
 
@@ -169,8 +170,15 @@ int main() {
                 break;
             case 6: menuRuteTerpendek();
                 break;
+            case 5:
+                menuTraversal();
+                break;
+            case 6:
+                menuRuteTerpendek();
+                break;
             case 2:
             case 3:
+            case 4:
             case 7:
                 // fitur ini dikerjakan anggota lain, nanti diganti dengan fungsinya
                 cout << "\nFitur ini belum tersedia." << endl;
