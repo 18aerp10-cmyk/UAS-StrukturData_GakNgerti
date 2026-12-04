@@ -8,6 +8,106 @@ struct Paket {
     string kategori;
     int biaya;
 };
+struct Sisi {
+    int asal;
+    int tujuan;
+    int bobot;
+};
+
+const int JUMLAH_TITIK = 10;
+const int JUMLAH_SISI = 17;
+
+Sisi sisiGraf[JUMLAH_SISI] = {
+    {0, 1, 4},
+    {0, 2, 6},
+    {0, 3, 5},
+    {1, 4, 7},
+    {1, 5, 3},
+    {2, 3, 2},
+    {2, 6, 8},
+    {3, 5, 6},
+    {3, 6, 4},
+    {4, 7, 5},
+    {4, 8, 9},
+    {4, 9, 9},
+    {5, 7, 4},
+    {5, 9, 10},
+    {6, 9, 3},
+    {7, 8, 2},
+    {8, 9, 6}
+};
+
+int cariAkar(int parent[], int titik) {
+    if (parent[titik] != titik) {
+        parent[titik] = cariAkar(parent, parent[titik]);
+    }
+
+    return parent[titik];
+}
+
+bool gabungKomponen(int parent[], int a, int b) {
+    int akarA = cariAkar(parent, a);
+    int akarB = cariAkar(parent, b);
+
+    if (akarA == akarB) {
+        return false;
+    }
+
+    parent[akarB] = akarA;
+    return true;
+}
+
+void urutkanSisi(Sisi sisi[], int jumlah) {
+    for (int i = 0; i < jumlah - 1; i++) {
+        for (int j = 0; j < jumlah - i - 1; j++) {
+            if (sisi[j].bobot > sisi[j + 1].bobot) {
+                Sisi sementara = sisi[j];
+                sisi[j] = sisi[j + 1];
+                sisi[j + 1] = sementara;
+            }
+        }
+    }
+}
+
+void menuMST() {
+    Sisi salinan[JUMLAH_SISI];
+
+    for (int i = 0; i < JUMLAH_SISI; i++) {
+        salinan[i] = sisiGraf[i];
+    }
+
+    urutkanSisi(salinan, JUMLAH_SISI);
+
+    int parent[JUMLAH_TITIK];
+
+    for (int i = 0; i < JUMLAH_TITIK; i++) {
+        parent[i] = i;
+    }
+
+    int jumlahTerpilih = 0;
+    int totalJarak = 0;
+
+    cout << "\n=== MINIMUM SPANNING TREE (KRUSKAL) ===" << endl;
+    cout << "Jalur yang dipilih:\n";
+
+    for (int i = 0; i < JUMLAH_SISI; i++) {
+        if (gabungKomponen(parent, salinan[i].asal, salinan[i].tujuan)) {
+            cout << salinan[i].asal << " - "
+                 << salinan[i].tujuan << " : "
+                 << salinan[i].bobot << " km" << endl;
+
+            totalJarak += salinan[i].bobot;
+            jumlahTerpilih++;
+        }
+
+        if (jumlahTerpilih == JUMLAH_TITIK - 1) {
+            break;
+        }
+    }
+
+    cout << "--------------------------" << endl;
+    cout << "Total jarak MST: " << totalJarak << " km" << endl;
+}
 
 const int JUMLAH_PAKET = 20;
 
@@ -382,8 +482,11 @@ int main() {
             case 4:
             case 5:
             case 6:
-            case 7:
                 cout << "\nFitur ini belum tersedia." << endl;
+                break;
+
+            case 7:
+                menuMST();
                 break;
             case 0:
                 cout << "\nTerima kasih, program selesai." << endl;
