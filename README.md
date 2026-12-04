@@ -25,15 +25,12 @@ dan graf 10 titik cabang (Titik 0 sampai 9) dengan jarak dalam kilometer.
 
 ## Fitur dan Pembagian Tugas
 
-| No | Fitur | Materi | Penanggung jawab | 
-|----|-------|--------|------------------|
-| 1 | Urutkan paket berdasarkan kategori dan biaya | Sorting | Adinda |
-| 2 | Cari paket berdasarkan ID / nomor resi | Hash Table | Hafifuddin |
-| 3 | Cari paket berdasarkan nama barang / rentang biaya | Searching | Hafifuddin |
-| 4 | Daftar muatan kurir dan riwayat transaksi | Array & Hash | Ezer |
-| 5 | Urutan kunjungan cabang (BFS dan DFS) | Traversal Graf | Naufal |
-| 6 | Rute terpendek dan ongkos kirim (Rp 4.000/km) | Shortest Path | Naufal |
-| 7 | Jalur distribusi utama | Minimum Spanning Tree | Hafifuddin |
+| No | Nama | Tugas |
+|----|------|-------|
+| 1 | Adinda Egia Rehulina Pelawi | Fitur 1: urutkan paket berdasarkan kategori dan biaya (Sorting)<br>Repository GitHub, kerangka program (struct Paket, data paket, menu utama), dan README |
+| 2 | Hafifuddin | Fitur 2: cari paket berdasarkan ID / nomor resi (Hash Table)<br>Fitur 3: cari paket berdasarkan nama barang / rentang biaya (Searching)<br>Fitur 7: jalur distribusi utama (Minimum Spanning Tree) |
+| 3 | Ezer Nicholas Purba | Fitur 4: daftar muatan kurir dan riwayat transaksi (Array & Hash)<br>Mengunggah video presentasi ke YouTube |
+| 4 | Naufal Rasyiq Dziqri Simanjuntak | Representasi graf 10 titik cabang<br>Fitur 5: urutan kunjungan cabang (BFS dan DFS)<br>Fitur 6: rute terpendek dan ongkos kirim Rp 4.000/km (Shortest Path) |
 
 Tugas tambahan:
 - **Adinda:** repository GitHub, kerangka program (struct Paket, data paket, menu utama), dan README.
