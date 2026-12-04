@@ -24,7 +24,8 @@ static const vector<Sisi> daftarSisi = {
     {5, 7, 4},
     {5, 9, 10},
     {6, 9, 3},
-    {7, 8, 2}
+    {7, 8, 2},
+    {8, 9, 6}
 };
 
 // Dibangun sekali saja, lalu dipakai ulang
