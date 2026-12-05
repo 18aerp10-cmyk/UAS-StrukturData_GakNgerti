@@ -94,15 +94,9 @@ Contoh: tujuan Titik 9 melalui 0 → 3 → 6 → 9, jarak 12 km, ongkos Rp 48.00
 ## Struktur Repository
 
 ```
-UAS-StrukturData_GakNgerti/
+UAS-StrukturData_[NamaKelompok]/
 |-- src/
-|   |-- main.cpp        (menu utama, sorting)
-|   |-- paket.h         (struct Paket dan data paket)
-|   |-- graf.h          (graf, BFS/DFS, Dijkstra)
-|   |-- graf.cpp
-|   |-- manifest.h      (manifest kurir dan riwayat)
-|   |-- manifest.cpp
-|   `-- ...             (file fitur lain, hash, searching, MST)
+|   `-- main.cpp
 `-- README.md
 ```
 
