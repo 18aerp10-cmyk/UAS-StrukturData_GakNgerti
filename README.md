@@ -42,7 +42,7 @@ Tugas tambahan:
 Pastikan compiler `g++` sudah terpasang, lalu jalankan di folder proyek:
 
 ```
-g++ src/main.cpp -o main
+g++ -std=c++11 src/*.cpp -o main
 ./main
 ```
 
