@@ -161,13 +161,9 @@ int main() {
         switch (pilihan) {
             case 1:
                 menuUrut(data, JUMLAH_PAKET);
-                break; 
+                break;
             case 4:
                 menuManifest(data, JUMLAH_PAKET);
-                break;
-            case 5: menuTraversal();
-                break;
-            case 6: menuRuteTerpendek();
                 break;
             case 5:
                 menuTraversal();
@@ -177,7 +173,6 @@ int main() {
                 break;
             case 2:
             case 3:
-            case 4:
             case 7:
                 // fitur ini dikerjakan anggota lain, nanti diganti dengan fungsinya
                 cout << "\nFitur ini belum tersedia." << endl;
