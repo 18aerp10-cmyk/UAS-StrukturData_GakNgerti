@@ -91,12 +91,36 @@ Ongkos kirim = jarak (km) × Rp 4.000.
 
 Contoh: tujuan Titik 9 melalui 0 → 3 → 6 → 9, jarak 12 km, ongkos Rp 48.000.
 
+### Fitur 2: Hash Table
+
+Tabel hash berukuran 31 dengan kunci ID paket. Fungsi hash: `id % 31`.
+Tabrakan (collision) ditangani dengan linear probing (cek slot berikutnya).
+
+### Fitur 3: Searching
+
+- Cari berdasarkan nama barang: Linear Search (pencarian sebagian nama, huruf besar dan kecil dibedakan).
+- Cari berdasarkan rentang biaya: Binary Search pada salinan data yang sudah diurutkan.
+
+### Fitur 4: Manifest dan Riwayat
+
+Manifest berupa array. Riwayat transaksi disimpan di Hash Table (chaining) dengan kunci ID Transaksi (TRX001, TRX002, dst).
+
+### Fitur 7: Minimum Spanning Tree
+
+Menggunakan algoritma Kruskal pada daftar sisi graf. Hasil: 9 sisi terpilih, total jarak 32 km,
+biaya operasional Rp 128.000 (32 km x Rp 4.000).
+
 ## Struktur Repository
 
 ```
-UAS-StrukturData_[NamaKelompok]/
+UAS-StrukturData_GakNgerti/
 |-- src/
-|   `-- main.cpp
+|   |-- main.cpp        (menu utama, Fitur 1, 2, 3, 7)
+|   |-- paket.h         (struct Paket dan JUMLAH_PAKET)
+|   |-- graf.h          (deklarasi graf, BFS, DFS, Dijkstra)
+|   |-- graf.cpp        (Fitur 5 dan 6, data 16 sisi graf)
+|   |-- manifest.h      (deklarasi manifest dan riwayat)
+|   `-- manifest.cpp    (Fitur 4)
 `-- README.md
 ```
 
