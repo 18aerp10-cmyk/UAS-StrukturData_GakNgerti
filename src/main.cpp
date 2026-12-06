@@ -1,12 +1,82 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <algorithm>
 #include "paket.h"
 #include "graf.h"
 #include "manifest.h"
 using namespace std;
 
+int cariAkar(int parent[], int titik) {
+    if (parent[titik] != titik) {
+        parent[titik] = cariAkar(parent, parent[titik]);
+    }
 
-// tampilkan seluruh data paket
+    return parent[titik];
+}
+
+bool gabungKomponen(int parent[], int a, int b) {
+    int akarA = cariAkar(parent, a);
+    int akarB = cariAkar(parent, b);
+
+    if (akarA == akarB) {
+        return false;
+    }
+
+    parent[akarB] = akarA;
+    return true;
+}
+
+void urutkanSisi(vector<Sisi>& sisi) {
+    int jumlah = (int)sisi.size();
+
+    for (int i = 0; i < jumlah - 1; i++) {
+        for (int j = 0; j < jumlah - i - 1; j++) {
+            if (sisi[j].bobot > sisi[j + 1].bobot) {
+                Sisi sementara = sisi[j];
+                sisi[j] = sisi[j + 1];
+                sisi[j + 1] = sementara;
+            }
+        }
+    }
+}
+
+void menuMST() {
+    vector<Sisi> salinan = ambilDaftarSisi();
+    urutkanSisi(salinan);
+
+    int parent[JUMLAH_TITIK];
+
+    for (int i = 0; i < JUMLAH_TITIK; i++) {
+        parent[i] = i;
+    }
+
+    int jumlahTerpilih = 0;
+    int totalJarak = 0;
+
+    cout << "\n=== MINIMUM SPANNING TREE (KRUSKAL) ===" << endl;
+    cout << "Jalur yang dipilih:\n";
+
+    for (size_t i = 0; i < salinan.size(); i++) {
+        if (gabungKomponen(parent, salinan[i].a, salinan[i].b)) {
+            cout << salinan[i].a << " - "
+                 << salinan[i].b << " : "
+                 << salinan[i].bobot << " km" << endl;
+
+            totalJarak += salinan[i].bobot;
+            jumlahTerpilih++;
+        }
+
+        if (jumlahTerpilih == JUMLAH_TITIK - 1) {
+            break;
+        }
+    }
+
+    cout << "--------------------------" << endl;
+    cout << "Total jarak MST          : " << totalJarak << " km" << endl;
+    cout << "Total biaya operasional  : Rp " << totalJarak * TARIF_PER_KM << endl;
+}
+
 void tampilData(Paket data[], int n) {
     cout << "ID | Nama Barang | Kategori | Biaya Dasar" << endl;
     cout << "----------------------------------------" << endl;
@@ -16,14 +86,12 @@ void tampilData(Paket data[], int n) {
     }
 }
 
-// salin isi array asal ke array tujuan
 void salinData(Paket asal[], Paket tujuan[], int n) {
     for (int i = 0; i < n; i++) {
         tujuan[i] = asal[i];
     }
 }
 
-// baca pilihan menu; kalau yang diketik bukan angka, kembalikan -1
 int bacaPilihan() {
     int pilihan;
     cin >> pilihan;
@@ -36,9 +104,6 @@ int bacaPilihan() {
     return pilihan;
 }
 
-// ===== FITUR 1 : SORTING =====
-
-// urutkan berdasarkan kategori (A-Z) dengan insertion sort
 void urutKategori(Paket data[], int n) {
     for (int i = 1; i < n; i++) {
         Paket key = data[i];
@@ -52,9 +117,6 @@ void urutKategori(Paket data[], int n) {
     }
 }
 
-// urutkan berdasarkan biaya dengan bubble sort
-// naik = true  : termurah ke termahal
-// naik = false : termahal ke termurah
 void urutBiaya(Paket data[], int n, bool naik) {
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - 1 - i; j++) {
@@ -73,7 +135,6 @@ void urutBiaya(Paket data[], int n, bool naik) {
     }
 }
 
-// submenu untuk menu 1
 void menuUrut(Paket data[], int n) {
     int pilihan;
 
@@ -86,7 +147,6 @@ void menuUrut(Paket data[], int n) {
         cout << "Pilih : ";
         pilihan = bacaPilihan();
 
-        // salin dulu supaya data asli tidak berubah urutannya
         Paket salinan[JUMLAH_PAKET];
         salinData(data, salinan, n);
 
@@ -114,7 +174,193 @@ void menuUrut(Paket data[], int n) {
     } while (pilihan != 0);
 }
 
-// tampilkan menu utama
+const int UKURAN_HASH_PAKET = 31;
+
+struct ElemenHash {
+    Paket paket;
+    bool terisi;
+};
+
+int fungsiHash(int id) {
+    return id % UKURAN_HASH_PAKET;
+}
+
+void inisialisasiHash(ElemenHash tabel[]) {
+    for (int i = 0; i < UKURAN_HASH_PAKET; i++) {
+        tabel[i].terisi = false;
+    }
+}
+
+void insertHash(ElemenHash tabel[], Paket paket) {
+    int indeks = fungsiHash(paket.id);
+
+    while (tabel[indeks].terisi) {
+        indeks = (indeks + 1) % UKURAN_HASH_PAKET;
+    }
+
+    tabel[indeks].paket = paket;
+    tabel[indeks].terisi = true;
+}
+
+int cariHash(ElemenHash tabel[], int id) {
+    int indeks = fungsiHash(id);
+    int awal = indeks;
+
+    while (tabel[indeks].terisi) {
+        if (tabel[indeks].paket.id == id) {
+            return indeks;
+        }
+
+        indeks = (indeks + 1) % UKURAN_HASH_PAKET;
+
+        if (indeks == awal) {
+            break;
+        }
+    }
+
+    return -1;
+}
+
+void menuHash(ElemenHash tabel[]) {
+    int id;
+
+    cout << "\n=== PENCARIAN PAKET (HASH TABLE) ===" << endl;
+    cout << "Masukkan ID paket: ";
+    id = bacaPilihan();
+
+    if (id == -1) {
+        cout << "ID harus berupa angka!" << endl;
+        return;
+    }
+
+    int indeks = cariHash(tabel, id);
+
+    if (indeks == -1) {
+        cout << "\nPaket dengan ID " << id << " tidak ditemukan." << endl;
+    } else {
+        cout << "\nPaket ditemukan!" << endl;
+        cout << "ID       : " << tabel[indeks].paket.id << endl;
+        cout << "Nama     : " << tabel[indeks].paket.nama << endl;
+        cout << "Kategori : " << tabel[indeks].paket.kategori << endl;
+        cout << "Biaya    : Rp " << tabel[indeks].paket.biaya << endl;
+    }
+}
+
+void cariNama(Paket data[], int n) {
+    string nama;
+    bool ditemukan = false;
+
+    cin.ignore(1000, '\n');
+
+    cout << "\nMasukkan nama barang: ";
+    getline(cin, nama);
+
+    cout << "\nHasil pencarian:\n";
+
+    for (int i = 0; i < n; i++) {
+        if (data[i].nama.find(nama) != string::npos) {
+            cout << "ID       : " << data[i].id << endl;
+            cout << "Nama     : " << data[i].nama << endl;
+            cout << "Kategori : " << data[i].kategori << endl;
+            cout << "Biaya    : Rp " << data[i].biaya << endl;
+            cout << "--------------------------\n";
+
+            ditemukan = true;
+        }
+    }
+
+    if (!ditemukan) {
+        cout << "Paket tidak ditemukan.\n";
+    }
+}
+
+void cariBiaya(Paket data[], int n) {
+    int minimum, maksimum;
+
+    cout << "\nMasukkan biaya minimum: Rp ";
+    cin >> minimum;
+
+    cout << "Masukkan biaya maksimum: Rp ";
+    cin >> maksimum;
+
+    if (minimum > maksimum) {
+        cout << "\nRentang biaya tidak valid.\n";
+        return;
+    }
+
+    Paket salinan[JUMLAH_PAKET];
+    salinData(data, salinan, n);
+    urutBiaya(salinan, n, true);
+
+    int kiri = 0;
+    int kanan = n - 1;
+    int awal = n;
+
+    while (kiri <= kanan) {
+        int tengah = (kiri + kanan) / 2;
+
+        if (salinan[tengah].biaya >= minimum) {
+            awal = tengah;
+            kanan = tengah - 1;
+        } else {
+            kiri = tengah + 1;
+        }
+    }
+
+    bool ditemukan = false;
+
+    cout << "\nHasil pencarian:\n";
+
+    for (int i = awal; i < n; i++) {
+        if (salinan[i].biaya > maksimum) {
+            break;
+        }
+
+        cout << "ID       : " << salinan[i].id << endl;
+        cout << "Nama     : " << salinan[i].nama << endl;
+        cout << "Kategori : " << salinan[i].kategori << endl;
+        cout << "Biaya    : Rp " << salinan[i].biaya << endl;
+        cout << "--------------------------\n";
+
+        ditemukan = true;
+    }
+
+    if (!ditemukan) {
+        cout << "Tidak ada paket dalam rentang biaya tersebut.\n";
+    }
+}
+
+void menuSearching(Paket data[], int n) {
+    int pilihan;
+
+    do {
+        cout << "\n=== PENCARIAN PAKET ===" << endl;
+        cout << "1. Cari berdasarkan nama barang (Linear Search)" << endl;
+        cout << "2. Cari berdasarkan rentang biaya (Binary Search)" << endl;
+        cout << "0. Kembali ke menu utama" << endl;
+        cout << "Pilih: ";
+
+        pilihan = bacaPilihan();
+
+        switch (pilihan) {
+            case 1:
+                cariNama(data, n);
+                break;
+
+            case 2:
+                cariBiaya(data, n);
+                break;
+
+            case 0:
+                break;
+
+            default:
+                cout << "Pilihan tidak valid." << endl;
+        }
+
+    } while (pilihan != 0);
+}
+
 void tampilMenu() {
     cout << "\n=== FASTTRACK LOGISTICS ===" << endl;
     cout << "1. Urutkan daftar paket" << endl;
@@ -152,6 +398,14 @@ int main() {
         {120, "Rendang Kemasan Vakum", "Makanan", 28000}
     };
 
+    ElemenHash tabelHash[UKURAN_HASH_PAKET];
+
+    inisialisasiHash(tabelHash);
+
+    for (int i = 0; i < JUMLAH_PAKET; i++) {
+        insertHash(tabelHash, data[i]);
+    }
+
     int pilihan;
 
     do {
@@ -162,6 +416,12 @@ int main() {
             case 1:
                 menuUrut(data, JUMLAH_PAKET);
                 break;
+            case 2:
+                menuHash(tabelHash);
+                break;
+            case 3:
+                menuSearching(data, JUMLAH_PAKET);
+                break;
             case 4:
                 menuManifest(data, JUMLAH_PAKET);
                 break;
@@ -171,11 +431,8 @@ int main() {
             case 6:
                 menuRuteTerpendek();
                 break;
-            case 2:
-            case 3:
             case 7:
-                // fitur ini dikerjakan anggota lain, nanti diganti dengan fungsinya
-                cout << "\nFitur ini belum tersedia." << endl;
+                menuMST();
                 break;
             case 0:
                 cout << "\nTerima kasih, program selesai." << endl;
