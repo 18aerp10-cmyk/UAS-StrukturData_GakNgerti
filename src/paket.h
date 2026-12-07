@@ -1,7 +1,4 @@
-// ============================================================
-// paket.h : struktur data paket yang dipakai SEMUA fitur
-// (dipindahkan dari main.cpp agar bisa dipakai file .cpp lain)
-// ============================================================
+// dipindahkan dari main.cpp agar bisa dipakai file .cpp lain
 #pragma once
 
 #include <string>
