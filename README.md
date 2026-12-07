@@ -126,4 +126,4 @@ UAS-StrukturData_GakNgerti/
 
 ## Video Presentasi
 
-Link YouTube: (menyusul setelah diunggah)
+https://youtu.be/bk2ArXQxLvg
