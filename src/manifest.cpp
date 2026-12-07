@@ -1,11 +1,5 @@
 // ============================================================
 // FITUR 4 : MANIFEST KURIR & RIWAYAT TRANSAKSI  (implementasi)
-// UAS Struktur Data - FastTrack Logistics (Versi A)
-// Pembuat : Ezer Nicholas Purba (251401062)
-//
-//  - Manifest : array statis berisi paket yang dibawa kurir
-//  - Riwayat  : Hash Table (chaining), kunci = ID Transaksi
-//  - Cari paket by ID : loop biasa (linear search)
 // ============================================================
 #include "manifest.h"
 
@@ -14,15 +8,7 @@
 #include <cctype>
 using namespace std;
 
-// ------------------------------------------------------------
-// Fungsi bantu internal (hanya terlihat di file ini, supaya
-// namanya tidak bentrok dengan fungsi milik anggota lain)
-// ------------------------------------------------------------
 namespace {
-
-// cari paket di data bersama berdasarkan ID dengan loop biasa
-// mengembalikan indeks, atau -1 jika tidak ditemukan
-// (nanti bisa diganti Hash Table Fitur 2 cukup di fungsi ini)
 int cariPaketById(Paket data[], int n, int id) {
     for (int i = 0; i < n; i++) {
         if (data[i].id == id) return i;
@@ -30,7 +16,6 @@ int cariPaketById(Paket data[], int n, int id) {
     return -1;
 }
 
-// cek apakah paket sudah ada di muatan ; kembalikan indeks atau -1
 int cariDiMuatan(const Manifest& m, int id) {
     for (int i = 0; i < m.jumlah; i++) {
         if (m.muatan[i].id == id) return i;
@@ -43,7 +28,6 @@ void cetakPaket(const Paket& p) {
          << p.kategori << " | Rp " << p.biaya << endl;
 }
 
-// fungsi hash : polinomial sederhana lalu di-mod ukuran tabel
 int hashId(const string& kunci) {
     unsigned long h = 0;
     for (size_t i = 0; i < kunci.size(); i++) {
@@ -52,7 +36,6 @@ int hashId(const string& kunci) {
     return (int)(h % UKURAN_HASH);
 }
 
-// simpan transaksi : sisipkan di awal chain pada bucket hasil hash
 void simpanRiwayat(TabelRiwayat& tabel, const Transaksi& t) {
     int idx = hashId(t.idTransaksi);
     NodeRiwayat* baru = new NodeRiwayat{t, tabel.bucket[idx]};
@@ -60,7 +43,6 @@ void simpanRiwayat(TabelRiwayat& tabel, const Transaksi& t) {
     tabel.banyak++;
 }
 
-// cari transaksi dari ID ; nullptr jika tidak ada
 const Transaksi* cariRiwayat(const TabelRiwayat& tabel, const string& id) {
     int idx = hashId(id);
     for (NodeRiwayat* p = tabel.bucket[idx]; p != nullptr; p = p->next) {
@@ -69,14 +51,12 @@ const Transaksi* cariRiwayat(const TabelRiwayat& tabel, const string& id) {
     return nullptr;
 }
 
-// buat ID transaksi berformat TRX001, TRX002, ...
 string buatIdTransaksi(int nomor) {
     string angka = to_string(nomor);
     while (angka.size() < 3) angka = "0" + angka;
     return "TRX" + angka;
 }
 
-// baca angka dari keyboard ; -1 jika bukan angka, 0 jika input habis
 int bacaAngka() {
     int angka;
     cin >> angka;
@@ -89,7 +69,7 @@ int bacaAngka() {
     return angka;
 }
 
-}  // namespace
+}
 
 // ------------------------------------------------------------
 // Konstruktor & destruktor
@@ -99,7 +79,6 @@ TabelRiwayat::TabelRiwayat() {
     for (int i = 0; i < UKURAN_HASH; i++) bucket[i] = nullptr;
 }
 
-// bebaskan semua node saat program selesai
 TabelRiwayat::~TabelRiwayat() {
     for (int i = 0; i < UKURAN_HASH; i++) {
         NodeRiwayat* p = bucket[i];
@@ -120,7 +99,6 @@ Manifest::Manifest() {
 // Operasi manifest
 // ------------------------------------------------------------
 
-// tambah paket ke manifest
 bool tambahKeManifest(Manifest& m, Paket data[], int n, int id) {
     int idx = cariPaketById(data, n, id);
     if (idx == -1) {
@@ -142,7 +120,6 @@ bool tambahKeManifest(Manifest& m, Paket data[], int n, int id) {
     return true;
 }
 
-// hapus paket dari manifest
 bool hapusDariManifest(Manifest& m, int id) {
     if (m.jumlah == 0) {
         cout << "[GAGAL] Manifest masih kosong." << endl;
@@ -162,7 +139,6 @@ bool hapusDariManifest(Manifest& m, int id) {
     return true;
 }
 
-// tampilkan isi manifest
 void tampilManifest(const Manifest& m) {
     cout << "\n=== Manifest Kurir (" << m.jumlah << "/" << MAKS_MUATAN << ") ===" << endl;
     if (m.jumlah == 0) {
@@ -180,8 +156,6 @@ void tampilManifest(const Manifest& m) {
     cout << "Total biaya muatan : Rp " << total << endl;
 }
 
-// proses pengiriman : buat ID transaksi, pindahkan muatan ke riwayat,
-// lalu kosongkan manifest
 bool prosesPengiriman(Manifest& m, TabelRiwayat& riwayat) {
     if (m.jumlah == 0) {
         cout << "[GAGAL] Manifest kosong, tidak ada yang bisa diproses." << endl;
@@ -207,7 +181,6 @@ bool prosesPengiriman(Manifest& m, TabelRiwayat& riwayat) {
 // Riwayat
 // ------------------------------------------------------------
 
-// tampilkan detail satu transaksi
 void tampilDetailRiwayat(const TabelRiwayat& riwayat, const string& id) {
     const Transaksi* t = cariRiwayat(riwayat, id);
     if (t == nullptr) {
@@ -225,7 +198,6 @@ void tampilDetailRiwayat(const TabelRiwayat& riwayat, const string& id) {
          << " | Total biaya : Rp " << t->totalBiaya << endl;
 }
 
-// tampilkan ringkasan semua transaksi (urut per bucket)
 void tampilSemuaRiwayat(const TabelRiwayat& riwayat) {
     if (riwayat.banyak == 0) {
         cout << "\nBelum ada riwayat transaksi." << endl;
