@@ -28,7 +28,6 @@ static const vector<Sisi> daftarSisi = {
     {8, 9, 6}
 };
 
-// Dibangun sekali saja, lalu dipakai ulang
 static vector<vector<pair<int, int> > > buatGraf() {
     vector<vector<pair<int, int> > > g(JUMLAH_TITIK);
     for (size_t i = 0; i < daftarSisi.size(); i++) {
@@ -36,7 +35,6 @@ static vector<vector<pair<int, int> > > buatGraf() {
         g[s.a].push_back(make_pair(s.b, s.bobot));
         g[s.b].push_back(make_pair(s.a, s.bobot));
     }
-    // Aturan: tetangga diurutkan dari nomor terkecil
     for (int u = 0; u < JUMLAH_TITIK; u++) sort(g[u].begin(), g[u].end());
     return g;
 }
