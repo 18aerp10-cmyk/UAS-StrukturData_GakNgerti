@@ -6,9 +6,9 @@
 
 using namespace std;
 
-// ---------------------------------------------------------------
-// DATA SISI (disalin dari gambar soal). PERIKSA ULANG BOBOTNYA.
-// ---------------------------------------------------------------
+// -------------------
+// DATA SISI 
+// -------------------
 static const vector<Sisi> daftarSisi = {
     {0, 1, 4},
     {0, 2, 6},
